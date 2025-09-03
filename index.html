@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inview</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Originalseite: bleibt sichtbar, wird aber von App „reinterpretiert“ -->
+    <main id="content">
+      <section data-slide data-transition="fade">
+        <h1>Willkommen</h1>
+        <p>Dies ist der Original-Content, den wir als Slides nutzen.</p>
+        <p>
+          <strong>Latex support:</strong
+          >$$T(x)=\int_{0}^{6t}\frac{\Gamma(x)}{1-\sinh(x)}dx$$
+        </p>
+      </section>
+      <section data-slide data-transition="slide-left">
+        <h2>Media</h2>
+        <p>Du kannst hier Bilder/Videos einbinden – MVP rendert HTML direkt.</p>
+        <img src="https://picsum.photos/800/400" alt="Demo" />
+      </section>
+      <section data-slide>
+        <h2>Overlay</h2>
+        <p>Zeichne live über die Folie.</p>
+      </section>
+      <section data-slide>
+        <h2>Heading</h2>
+        <h1>Heading 1</h1>
+        <h2>Heading 2</h2>
+        <h3>Heading 3</h3>
+        <h4>Heading 4</h4>
+        <h5>Heading 5</h5>
+      </section>
+      <section data-slide>
+        <h2>Code</h2>
+        <pre><code class="language-js">const x = 42;
+console.log(x);</code></pre>
+        <p>Code wird automatisch erkannt und hervorgehoben.</p>
+      </section>
+      <section data-slide>
+        <h2>ul,li,ol</h2>
+        <ul>
+          <li>Test ul 1</li>
+          <li>Test ul 2</li>
+        </ul>
+        <ol>
+          <li>Test ol 1</li>
+          <li>Test ol 2</li>
+        </ol>
+        <p>Listen werden automatisch erkannt.</p>
+      </section>
+      <section data-slide>
+        <h2>Blockquote</h2>
+        <blockquote>
+          Dies ist ein Zitat. Es wird automatisch als Blockquote formatiert.
+          <footer>Autor Copilot</footer>
+        </blockquote>
+        <p>Blockquotes werden automatisch erkannt.</p>
+      </section>
+      <section data-slide>
+        <h2>Overfull</h2>
+        <p>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Incidunt
+          esse voluptatem exercitationem veritatis ipsa, earum cupiditate
+          tempora corrupti ab blanditiis, quis dolore animi sint, aliquid ipsum
+          dolor. Et, ipsam quo.
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates
+          dolorem quae obcaecati asperiores nihil voluptatibus, aliquid
+          consequatur nobis, nesciunt dolorum sapiente, libero ut corrupti at
+          ipsam a alias voluptate tempora.
+        </p>
+        <p>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Incidunt
+          esse voluptatem exercitationem veritatis ipsa, earum cupiditate
+          tempora corrupti ab blanditiis, quis dolore animi sint, aliquid ipsum
+          dolor. Et, ipsam quo.
+        </p>
+        <img src="https://picsum.photos/800/400" alt="Demo" />
+
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates
+          dolorem quae obcaecati asperiores nihil voluptatibus, aliquid
+          consequatur nobis, nesciunt dolorum sapiente, libero ut corrupti at
+          ipsam a alias voluptate tempora.
+        </p>
+        <p>
+          Dies ist ein Test, um zu sehen, wie Overfull-Text behandelt wird.
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates
+          dolorem quae obcaecati asperiores nihil voluptatibus, aliquid
+          consequatur nobis, nesciunt dolorum sapiente, libero ut corrupti at
+          ipsam a alias voluptate tempora.
+        </p>
+      </section>
+      <section data-slide>
+        <h2>Ende</h2>
+        <p>Das war's! Du kannst jetzt deine Slides erstellen.</p>
+        <p>Viel Spaß!</p>
+      </section>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div>
+        Copyright &copy; 2025
+        <a href="mailto:contact@falkner.xyz">Benjamin Benno Falkner</a>
+      </div>
+      <div>
+        <a href="/impress">Impressum</a>
+        <a href="/privacy">Datenschutz</a>
+      </div>
+    </footer>
+
+    <!-- Preact Mount -->
+    <div id="app" data-mount="tsInView" data-content="content"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

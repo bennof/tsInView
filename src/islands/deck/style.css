@@ -1,0 +1,232 @@
+/* SPDX-License-Identifier: MIT */
+/* Deck container
+ *
+ * - .deck: base class for the deck container
+ * - .deck-nav: navigation bar at the top
+ * - .deck-ctrl: control bar at the bottom
+ *
+ * The deck is a grid layout with three rows:
+ * 1. Navigation bar
+ * 2. Slides area
+ * 3. Control bar
+ * The deck has a light and dark mode, controlled by the .light and .dark classes.
+ * The light mode has a light background and dark text, the dark mode has a dark background
+ * and light text.
+ */
+ @import "tailwindcss";
+.deck {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  --text-color-light: #333;
+  --text-color-dark: #e9eef5;
+  --bg-color-light: #f0f0f0;
+  --bg-color-dark: #0b0c10;
+  background: var(--bg-color-light);
+  color: var(--text-color-light);
+  overflow: hidden;
+}
+.deck.light {
+  background: var(--bg-color-light, #f0f0f0);
+  color: var(--text-color-light, #333);
+}
+.deck.dark {
+  background: var(--bg-color-dark, #0b0c10);
+  color: var(--text-color-dark, #e9eef5);
+}
+
+.deck-nav,
+.deck-ctrl {
+  /*border: 1px solid red;*/
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+}
+
+/**
+  * Slide pre-rendering
+  *
+  * - .tsinview-prerender: class for the pre-rendered slide
+  *
+  * This is used to render the current slide in a hidden container
+  * to avoid flickering when switching slides.
+  */
+.tsinview-prerender {
+  position: fixed;
+  left: -99999px;
+  top: 0;
+  width: 1280px; /* gewünschte Foliengröße */
+  height: 720px;
+  visibility: hidden;
+  contain: content; /* isolieren */
+  pointer-events: none;
+}
+
+/** * Slide transitions
+ *
+ * - .slide: base class for all slides
+ * - .slide--fade: fade transition
+ * - .slide--slide-left: slide in from left
+ * - .slide--slide-up: slide in from above
+ *
+ * Each transition has an "enter" and "active" state.
+ */
+.slide {
+  position: relative;
+  padding: 4vh 6vw;
+  @apply w-full h-full;
+  overflow: auto;
+  will-change: opacity, transform;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  --ts-speed: 1.5s;
+  overflow: hidden;
+
+  /*border: 1px solid red;*/
+}
+.slide > :where(h1, h2) {
+  @apply text-4xl font-semibold mb-4;
+}
+
+@media screen and (orientation: landscape) {
+  .slide.landscape-row {
+    flex-direction: row;
+  }
+}
+
+/* Default "swap" = dezenter Lift */
+.slide.enter {
+  opacity: 0;
+  transform: translateY(50%);
+}
+.slide.active {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--ts-speed, 1.5s), transform var(--ts-speed, 1.5s);
+}
+
+/* Fade */
+.slide--fade.enter {
+  opacity: 0;
+}
+.slide--fade.active {
+  opacity: 1;
+  transition: opacity var(--ts-speed, 1.5s);
+}
+
+/* Slide-left */
+.slide--slide-left.enter {
+  opacity: 0;
+  transform: translateX(50%);
+}
+.slide--slide-left.active {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--ts-speed, 1.5s), transform var(--ts-speed, 1.5s);
+}
+
+/* Slide-up */
+.slide--slide-up.enter {
+  opacity: 0;
+  transform: translateY(50%);
+}
+.slide--slide-up.active {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--ts-speed, 1.5s), transform var(--ts-speed, 1.5s);
+}
+
+/* Headings
+ *
+ * - h1, h2, h3, h4, h5: heading styles
+ *
+ * These styles are used for the headings in the slides.
+ * They have different sizes and margins to create a hierarchy.
+ */
+h1 {
+  @apply font-bold leading-tight mb-6;
+  font-size: clamp(1.75rem, 5vw, 3rem); /* ~28px → 48px */
+}
+h2 {
+  @apply font-semibold leading-snug mb-4;
+  font-size: clamp(1.5rem, 4vw, 2.25rem); /* ~24px → 36px */
+}
+h3 {
+  @apply font-semibold leading-snug mb-3;
+  font-size: clamp(1.25rem, 3vw, 1.875rem); /* ~20px → 30px */
+}
+h4 {
+  @apply font-medium leading-snug mb-2;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem); /* ~18px → 24px */
+}
+h5 {
+  @apply font-medium uppercase tracking-wide mb-2;
+  font-size: clamp(1rem, 2vw, 1.25rem); /* ~16px → 20px */
+}
+
+/** Paragraphs
+ *
+ * - p: paragraph styles
+ *
+ * These styles are used for the paragraphs in the slides.
+ * They have a relaxed line height and a margin at the bottom.
+ */
+p {
+  @apply mb-4 leading-relaxed;
+  font-size: clamp(1rem, 2vw, 1.125rem); /* 16 → 18px */
+}
+
+/** Lists
+ *
+ * - ul, ol: unordered and ordered lists
+ * - li: list item styles
+ *
+ * These styles are used for the lists in the slides.
+ * They have a margin at the bottom and padding on the left.
+ */
+ul, ol { @apply mb-4 pl-6; font-size: clamp(1rem, 2vw, 1.125rem); }
+li { @apply mb-2; }
+ul {
+  @apply list-disc pl-6;
+}
+ol {
+  @apply list-decimal pl-6;
+}
+
+/** Blockquotes
+ *
+ * - blockquote: styles for blockquotes
+ *
+ * These styles are used for the blockquotes in the slides.
+ * They have a left border, padding, and italic text.
+ */
+blockquote {
+  @apply border-l-4 pl-4 italic text-neutral-400 mb-4;
+  font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+}
+
+
+blockquote footer {
+  @apply mt-2 block  font-normal not-italic text-neutral-500;
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+}
+
+/** Code blocks
+ *
+ * - code: inline code styles
+ * - pre: preformatted text styles (code blocks)
+ *
+ * These styles are used for the code snippets in the slides.
+ * Inline code has a background and rounded corners, while preformatted text has padding and overflow handling.
+ */
+code {
+  @apply bg-neutral-800 px-1 py-0.5 rounded text-lime-400;
+  font-size: clamp(.875rem, 1.5vw, 1rem);
+}
+
+pre {
+  @apply bg-neutral-900 p-4 rounded mb-4 overflow-x-auto;
+  font-size: clamp(.875rem, 1.5vw, 1rem);
+  line-height: 1.5;
+}

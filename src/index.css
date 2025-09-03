@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: MIT */
+@import "tailwindcss";
+
+/* Deck basics + transitions */
+html,
+body,
+#app {
+  height: 100%;
+  @apply text-slate-500;
+}
+
+
